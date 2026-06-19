@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemáticas · Fase 6 · Secundaria</title>
+<style>
+/* ─── RESET & BASE ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #f4f3ef;
+  color: #1e1e1c;
+  line-height: 1.6;
+}
+
+/* ─── TOKENS ─── */
+:root {
+  --ink:          #1e1e1c;
+  --ink-soft:     #5a5955;
+  --bg:           #f4f3ef;
+  --bg-card:      #ffffff;
+  --purple-900:   #1a1260;
+  --purple-700:   #3C3489;
+  --purple-500:   #7F77DD;
+  --purple-100:   #EEEDFE;
+  --teal-700:     #0F6E56;
+  --teal-500:     #1D9E75;
+  --teal-100:     #E1F5EE;
+  --coral-700:    #993C1D;
+  --coral-500:    #D85A30;
+  --coral-100:    #FAECE7;
+  --amber-700:    #854F0B;
+  --amber-500:    #BA7517;
+  --amber-100:    #FAEEDA;
+  --border:       rgba(30,30,28,0.1);
+  --shadow-sm:    0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md:    0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+  --radius:       12px;
+  --radius-sm:    8px;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(244,243,239,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.nav-brand {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--purple-700);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-links a:hover { background: var(--purple-100); color: var(--purple-700); }
+
+/* ─── HERO ─── */
+.hero {
+  background: var(--purple-900);
+  position: relative;
+  overflow: hidden;
+  padding: 80px 24px 64px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 20%, rgba(127,119,221,0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(29,158,117,0.2) 0%, transparent 50%);
+}
+.hero-grid {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 48px;
+}
+.hero-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple-500);
+  margin-bottom: 14px;
+}
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--purple-500);
+}
+.hero-desc {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.65);
+  max-width: 480px;
+  line-height: 1.65;
+}
+.hero-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.stat-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-sm);
+  padding: 16px 22px;
+  text-align: center;
+  min-width: 120px;
+  backdrop-filter: blur(6px);
+}
+.stat-card .big { font-size: 2rem; font-weight: 800; color: #fff; line-height: 1; }
+.stat-card .lbl { font-size: 0.68rem; color: rgba(255,255,255,0.55); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+.stat-card.teal { border-color: rgba(29,158,117,0.4); }
+.stat-card.coral { border-color: rgba(216,90,48,0.4); }
+.stat-card.amber { border-color: rgba(186,117,23,0.4); }
+.stat-card.teal .big { color: #5DCAA5; }
+.stat-card.coral .big { color: #F0997B; }
+.stat-card.amber .big { color: #EF9F27; }
+
+/* ─── PHASE STRIP ─── */
+.phase-strip {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+}
+.phase-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+}
+.phase-step {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+.phase-pill {
+  font-size: 0.75rem;
+  padding: 5px 14px;
+  border-radius: 20px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.phase-pill.active {
+  background: var(--purple-700);
+  color: #fff;
+  font-weight: 700;
+}
+.phase-arrow {
+  color: var(--border);
+  margin: 0 6px;
+  font-size: 0.8rem;
+}
+
+/* ─── MAIN CONTENT ─── */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+/* ─── SECTION INTRO ─── */
+.section-intro {
+  margin-bottom: 32px;
+}
+.section-intro h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.section-intro p {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ─── FILTER TABS ─── */
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  border: none;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--ink-soft);
+  transition: all 0.18s;
+  font-family: inherit;
+}
+.tab-btn:hover { border-color: var(--purple-500); color: var(--purple-700); }
+.tab-btn.active { background: var(--purple-700); border-color: var(--purple-700); color: #fff; }
+.tab-btn.teal.active  { background: var(--teal-700);  border-color: var(--teal-700);  color: #fff; }
+.tab-btn.coral.active { background: var(--coral-700); border-color: var(--coral-700); color: #fff; }
+.tab-btn.amber.active { background: var(--amber-700); border-color: var(--amber-700); color: #fff; }
+
+/* ─── BLOCK SECTION ─── */
+.block-section {
+  margin-bottom: 40px;
+}
+.block-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.block-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.block-label h3 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+.block-count {
+  font-size: 0.72rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2px 8px;
+  color: var(--ink-soft);
+  margin-left: auto;
+}
+
+/* ─── CONTENT CARDS ─── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.content-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.content-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.card-stripe {
+  height: 4px;
+}
+.teal-stripe  { background: var(--teal-500);  }
+.coral-stripe { background: var(--coral-500); }
+.amber-stripe { background: var(--amber-500); }
+
+.card-body { padding: 18px 20px 14px; }
+
+.card-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+.teal-card  .card-title { color: var(--teal-700);  }
+.coral-card .card-title { color: var(--coral-700); }
+.amber-card .card-title { color: var(--amber-700); }
+
+.pda-list {
+  list-style: none;
+  margin-bottom: 16px;
+}
+.pda-list li {
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  padding: 4px 0 4px 14px;
+  position: relative;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.pda-list li:last-child { border-bottom: none; }
+.pda-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 12px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+}
+.teal-card  .pda-list li::before { background: var(--teal-500);  }
+.coral-card .pda-list li::before { background: var(--coral-500); }
+.amber-card .pda-list li::before { background: var(--amber-500); }
+
+.grade-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.grade-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.grade-pill .g-label { opacity: 0.7; font-weight: 400; }
+.grade-pill .g-num   { font-size: 0.8rem; }
+
+.pill-teal  { background: var(--teal-100);  color: var(--teal-700);  }
+.pill-coral { background: var(--coral-100); color: var(--coral-700); }
+.pill-amber { background: var(--amber-100); color: var(--amber-700); }
+.pill-gray  { background: #f1f0ec; color: #888; }
+
+/* ─── TABLE VIEW ─── */
+.table-section { display: none; }
+.table-section.visible { display: block; }
+.cards-section { display: block; }
+.cards-section.hidden { display: none; }
+
+.view-toggle {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 3px;
+  border: 1px solid var(--border);
+}
+.view-btn {
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  color: var(--ink-soft);
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.view-btn.active { background: var(--bg-card); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+/* ─── TABLE STYLES ─── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.data-table thead th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.data-table thead th.grade-col {
+  text-align: center;
+  width: 76px;
+}
+.data-table thead th.g1 { background: var(--teal-100);  color: var(--teal-700);  }
+.data-table thead th.g2 { background: var(--coral-100); color: var(--coral-700); }
+.data-table thead th.g3 { background: var(--amber-100); color: var(--amber-700); }
+.data-table tbody tr { border-bottom: 1px solid var(--border); }
+.data-table tbody tr:last-child { border-bottom: none; }
+.data-table tbody tr:hover { background: rgba(0,0,0,0.02); }
+.data-table .block-row td {
+  padding: 7px 14px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+.data-table .block-row.teal  td { background: var(--teal-500);  }
+.data-table .block-row.coral td { background: var(--coral-500); }
+.data-table .block-row.amber td { background: var(--amber-500); }
+.data-table td {
+  padding: 12px 14px;
+  vertical-align: middle;
+}
+.data-table td.grade-col {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--purple-700);
+}
+.data-table td.grade-col.empty { color: #ccc; font-size: 1rem; }
+.td-name { font-weight: 600; font-size: 0.8rem; line-height: 1.35; }
+.td-pda  { font-size: 0.73rem; color: var(--ink-soft); line-height: 1.4; }
+.td-pda li { margin-bottom: 2px; padding-left: 14px; position: relative; list-style: none; }
+.td-pda li::before { content: '•'; position: absolute; left: 0; color: var(--border); }
+
+/* ─── TOP CONTROLS ─── */
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+/* ─── FOOTER ─── */
+.site-footer {
+  background: var(--purple-900);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  font-size: 0.72rem;
+  padding: 24px;
+  line-height: 1.6;
+}
+.site-footer strong { color: rgba(255,255,255,0.75); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 640px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hero-stats { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .stat-card { min-width: 90px; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .controls-row { flex-direction: column; align-items: flex-start; }
+  nav .nav-links { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-card { transition: none; }
+}
+
+/* ─── HIDDEN STATE ─── */
+.block-section[data-hidden="true"] { display: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">Matemáticas · Fase 6 · SEP 2022</a>
+    <ul class="nav-links">
+      <li><a href="#numeros">Números y Álgebra</a></li>
+      <li><a href="#geometria">Geometría</a></li>
+      <li><a href="#estadistica">Estadística</a></li>
+      <li><a href="#resumen">Resumen</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="hero-eyebrow">Plan de Estudios 2022 · Saberes y Pensamiento Científico</p>
+      <h1>Matemáticas<br><em>Secundaria</em><br>Fase 6</h1>
+      <p class="hero-desc">
+        Contenidos y Procesos de Desarrollo de Aprendizaje (PDA) para 1°, 2° y 3° de secundaria,
+        según el Programa Sintético de la Fase 6 de la SEP.
+      </p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="big">14</div>
+        <div class="lbl">Contenidos</div>
+      </div>
+      <div class="stat-card teal">
+        <div class="big">21</div>
+        <div class="lbl">PDA · 1° grado</div>
+      </div>
+      <div class="stat-card coral">
+        <div class="big">16</div>
+        <div class="lbl">PDA · 2° grado</div>
+      </div>
+      <div class="stat-card amber">
+        <div class="big">13</div>
+        <div class="lbl">PDA · 3° grado</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASE STRIP -->
+<div class="phase-strip">
+  <div class="phase-inner">
+    <div class="phase-step"><span class="phase-pill">Preescolar · Fase 1</span><span class="phase-arrow">›</span></div>
+    <div class="phase-step"><span class="phase-pill">1°-2° Primaria · Fase 2</span><span class="phase-arrow">›</span></div>
+    <div class="phase-step"><span class="phase-pill">3°-4° Primaria · Fase 3</span><span class="phase-arrow">›</span></div>
+    <div class="phase-step"><span class="phase-pill">5°-6° Primaria · Fase 4-5</span><span class="phase-arrow">›</span></div>
+    <div class="phase-step"><span class="phase-pill active">1°-3° Secundaria · Fase 6 ✓</span></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <div class="section-intro">
+    <h2>Contenidos del programa</h2>
+    <p>Campo formativo: <strong>Saberes y Pensamiento Científico</strong> — Matemáticas, Biología, Física y Química.</p>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls-row">
+    <div class="filter-tabs" id="filterTabs">
+      <button class="tab-btn active" data-filter="all">Todos</button>
+      <button class="tab-btn teal"   data-filter="numeros">Números y Álgebra</button>
+      <button class="tab-btn coral"  data-filter="geometria">Geometría</button>
+      <button class="tab-btn amber"  data-filter="estadistica">Estadística y Prob.</button>
+    </div>
+    <div class="view-toggle" style="margin-left:auto">
+      <button class="view-btn active" id="viewCards" title="Vista tarjetas">⊞ Tarjetas</button>
+      <button class="view-btn"        id="viewTable" title="Vista tabla">≡ Tabla</button>
+    </div>
+  </div>
+
+  <!-- CARDS VIEW -->
+  <div class="cards-section" id="cardsView">
+
+    <!-- Números y Álgebra -->
+    <div class="block-section" id="numeros" data-block="numeros">
+      <div class="block-label">
+        <div class="block-dot" style="background:var(--teal-500)"></div>
+        <h3>Números y Álgebra</h3>
+        <span class="block-count">7 contenidos</span>
+      </div>
+      <div class="cards-grid">
+
+        <div class="content-card teal-card">
+          <div class="card-stripe teal-stripe"></div>
+          <div class="card-body">
+            <div class="card-title">Expresión de fracciones como decimales y de decimales como fracciones</div>
+            <ul class="pda-list">
+              <li>Usa diversas estrategias al convertir fracciones a decimales y viceversa</li>
+              <li>Usa la notación científica con cantidades muy grandes o muy pequeñas</li>
+            </ul>
+            <div class="grade-pills">
+              <span class="grade-pill pill-teal"><span class="g-label">1°</span><span class="g-num">2</span></span>
+              <span class="grade-pill pill-gray"><span class="g-label">2°</span><span class="g-num">—</span></span>
+              <span class="grade-pill pill-gray"><span class="g-label">3°</span><span class="g-num">—</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card teal-card">
+          <div class="card-stripe teal-stripe"></div>
+          <div class="card-body">
+            <div class="card-title">Extensión de los números a positivos y negativos y su orden</div>
+            <ul class="pda-list">
+              <li>Reconoce la necesidad de los números negativos (cero como referencia)</li>
+              <li>Compara y ordena en la recta numérica; analiza la propiedad de densidad</li>
+            </ul>
+            <div class="grade-pills">
+              <span class="grade-pill pill-teal"><span class="g-label">1°</span><span class="g-num">2</span></span>
+              <span class="grade-pill pill-gray"><span class="g-label">2°</span><span class="g-num">—</span></span>
+              <span class="grade-pill pill-gray"><span class="g-label">3°</span><span class="g-num">—</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card teal-card">
+          <div class="card-stripe teal-stripe"></div>
+          <div class="card-body">
+            <div class="card-title">Extensión del significado de las operaciones y sus relaciones inversas</div>
+            <ul class="pda-list">
+              <li>Reconoce las 4 operaciones básicas con números con signo y sus propiedades</li>
+              <li>Jerarquía de operaciones y símbolos de agrupación en cálculos</li>
+              <li>MCD y MCM; potencias con exponente entero y raíz cuadrada</li>
+              <li>Usa notación científica en cálculos con cantidades muy grandes o pequeñas</li>
+            </ul>
+            <div class="grade-pills">
+              <span class="grade-pill pill-teal"><span class="g-label">1°</span><span class="g-num">4</span></span>
+              <span class="grade-pill pill-gray"><span class="g-label">2°</span><span class="g-num">—</span></span>
+              <span class="grade-pill pill-gray"><span class="g-label">3°</span><span class="g-num">—</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card teal-card">
+          <div class="card-stripe teal-stripe"></div>
+          <div class="card-body">
+            <div class="card-title">Regularidades y Patrones</div>
+            <ul class="pda-list">
+              <li>Representa algebraicamente una sucesión con progresión aritmética</li>
+              <li>Representa algebraicamente una sucesión con progresión cuadrática</li>
+            </ul>
+            <div class="grade-pills">
+              <span class="grade-pill pill-teal"><span class="g-label">1°</span><span class="g-num">1</span></span>
+              <span class="grade-pill pill-teal"><span class="g-label">2°</span><span class="g-num">1</span></span>
+              <span class="grade-pill pill-gray"><span class="g-label">3°</span><span class="g-num">—</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card teal-card">
+          <div class="card-stripe teal-stripe"></div>
+          <div class="card-body">
+            <div class="card-title">Introducción al álgebra</div>
+            <ul class="pda-list">
+              <li>Interpreta y plantea lenguaje común ↔ algebraico; perímetros de figuras</li>
+              <li>Representa algebraicamente áreas con expresión cuadrática</li>
+              <li>Propiedades de exponentes en operaciones algebraicas</li>
+              <li>Áreas y volúmenes de cuerpos; calcula variable en función de otras</li>
+            </ul>
+            <div class="grade-pills">
+              <span class="grade-pill pill-teal"><span class="g-label">1°</span><span class="g-num">1</span></span>
+              <span class="grade-pill pill-teal"><span class="g-label">2°</span><span class="g-num">1</span></span>
+              <span class="grade-pill pill-teal"><span class="g-label">3°</span><span class="g-num">1</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card teal-card">
+          <div class="card-stripe teal-stripe"></div>
+          <div class="card-body">
+            <div class="card-title">Ecuaciones lineales y cuadráticas</div>
+            <ul class="pda-list">
+              <li>Resuelve Ax=B, Ax+B=C, Ax+B=Cx+D con propiedades de la igualdad</li>
+              <li>Modela y resuelve problemas de porcentajes; desigualdades algebraicas</li>
+              <li>Sistemas de 2 ecuaciones con 2 incógnitas por algún método</li>
+              <li>Ax²+Bx+C=0 por factorización y fórmula general</li>
+            </ul>
+            <div class="grade-pills">
+              <span class="grade-pill pill-teal"><span class="g-label">1°</span><span class="g-num">2</span></span>
+              <span class="grade-pill pill-teal"><span class="g-label">2°</span><span class="g-num">2</span></span>
+              <span class="grade-pill pill-teal"><span class="g-label">3°</span><span class="g-num">2</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card teal-card">
+          <div class="card-stripe teal-stripe"></div>
+          <div class="card-body">
+            <div class="card-title">Funciones</div>
+            <ul class="pda-list">
+              <li>Proporcionalidad directa e inversa: tabla, gráfica, diagrama y algebraica</li>
+              <li>Modela con ecuaciones proporcionales (constante positiva y negativa)</li>
+              <li>Variación de dos cantidades; reparto proporcional</li>
+            </ul>
+            <div class="grade-pills">
+              <span class="grade-pill pill-teal"><span class="g-label">1°</span><span class="g-num">1</span></span>
+              <span class="grade-pill pill-teal"><span class="g-label">2°</span><span class="g-num">2</span></span>
+              <span class="grade-pill pill-teal"><span class="g-label">3°</span><span class="g-num">1</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /cards-grid -->
+    </div><!-- /block numeros -->
+
+    <!-- Geometría -->
+    <div class="block-section" id="geometria" data-block="geometria">
+      <div class="block-label">
+        <div class="block-dot" style="background:var(--coral-500)"></div>
+        <h3>Geometría</h3>
+        <span class="block-count">3 contenidos</span>
+      </div>
+      <div class="cards-grid">
+
+        <div class="content-card coral-card">
+          <div class="card-stripe coral-stripe"></div>
+          <div class="card-body">
+            <div class="card-title">Rectas y ángulos</div>
+            <ul class="pda-list">
+              <li>Distancia entre dos puntos; de punto a recta; entre rectas paralelas</li>
+              <li>Desigualdad del triángulo; criterios de existencia y unicidad de figuras</li>
+            </ul>
+            <div class="grade-pills">
+              <span class="grade-pill pill-coral"><span class="g-label">1°</span><span class="g-num">2</span></span>
+              <span class="grade-pill pill-gray"><span class="g-label">2°</span><span class="g-num">—</span></span>
+              <span class="grade-pill pill-gray"><span class="g-label">3°</span><span class="g-num">—</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card coral-card">
+          <div class="card-stripe coral-stripe"></div>
+          <div class="card-body">
+            <div class="card-title">Construcción y propiedades de las figuras planas y cuerpos</div>
+            <ul class="pda-list">
+              <li>Perímetro y área de polígonos regulares/irregulares y del círculo</li>
+              <li>Conversiones en múltiplos/submúltiplos del metro, litro, kg y unidades inglesas</li>
+              <li>Estrategias para perímetro y área de figuras compuestas</li>
+            </ul>
+            <div class="grade-pills">
+              <span class="grade-pill pill-coral"><span class="g-label">1°</span><span class="g-num">2</span></span>
+              <span class="grade-pill pill-coral"><span class="g-label">2°</span><span class="g-num">1</span></span>
+              <span class="grade-pill pill-gray"><span class="g-label">3°</span><span class="g-num">—</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card coral-card">
+          <div class="card-stripe coral-stripe"></div>
+          <div class="card-body">
+            <div class="card-title">Circunferencia, círculo y esfera</div>
+            <ul class="pda-list">
+              <li>Calcula volumen de prismas, pirámides y cilindros</li>
+              <li>Formula, justifica y usa el teorema de Pitágoras al resolver problemas</li>
+              <li>Razones trigonométricas: seno, coseno y tangente</li>
+            </ul>
+            <div class="grade-pills">
+              <span class="grade-pill pill-gray"><span class="g-label">1°</span><span class="g-num">—</span></span>
+              <span class="grade-pill pill-coral"><span class="g-label">2°</span><span class="g-num">2</span></span>
+              <span class="grade-pill pill-coral"><span class="g-label">3°</span><span class="g-num">2</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Estadística -->
+    <div class="block-section" id="estadistica" data-block="estadistica">
+      <div class="block-label">
+        <div class="block-dot" style="background:var(--amber-500)"></div>
+        <h3>Estadística y Probabilidad</h3>
+        <span class="block-count">4 contenidos</span>
+      </div>
+      <div class="cards-grid">
+
+        <div class="content-card amber-card">
+          <div class="card-stripe amber-stripe"></div>
+          <div class="card-body">
+            <div class="card-title">Medición y cálculo en diferentes contextos</div>
+            <ul class="pda-list">
+              <li>Opera con múltiplos/submúltiplos del metro, litro, kg y unidades inglesas</li>
+              <li>Razones trigonométricas aplicadas en contextos de medición</li>
+            </ul>
+            <div class="grade-pills">
+              <span class="grade-pill pill-amber"><span class="g-label">1°</span><span class="g-num">1</span></span>
+              <span class="grade-pill pill-amber"><span class="g-label">2°</span><span class="g-num">1</span></span>
+              <span class="grade-pill pill-amber"><span class="g-label">3°</span><span class="g-num">1</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card amber-card">
+          <div class="card-stripe amber-stripe"></div>
+          <div class="card-body">
+            <div class="card-title">Obtención y representación de información</div>
+            <ul class="pda-list">
+              <li>Tablas, gráficas de barras y circulares para analizar información</li>
+              <li>Histogramas, gráficas poligonales y de línea</li>
+              <li>Lee, interpreta y comunica información de cualquier tipo de gráfica</li>
+            </ul>
+            <div class="grade-pills">
+              <span class="grade-pill pill-amber"><span class="g-label">1°</span><span class="g-num">1</span></span>
+              <span class="grade-pill pill-amber"><span class="g-label">2°</span><span class="g-num">1</span></span>
+              <span class="grade-pill pill-amber"><span class="g-label">3°</span><span class="g-num">1</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card amber-card">
+          <div class="card-stripe amber-stripe"></div>
+          <div class="card-body">
+            <div class="card-title">Interpretación de la información: medidas de tendencia central y de dispersión</div>
+            <ul class="pda-list">
+              <li>Frecuencia abs/rel, media, mediana y moda de un conjunto de datos</li>
+              <li>Medidas de tendencia central y rango; justifica decisiones</li>
+              <li>Compara media, mediana, moda y desviación media de dos conjuntos</li>
+            </ul>
+            <div class="grade-pills">
+              <span class="grade-pill pill-amber"><span class="g-label">1°</span><span class="g-num">2</span></span>
+              <span class="grade-pill pill-amber"><span class="g-label">2°</span><span class="g-num">2</span></span>
+              <span class="grade-pill pill-amber"><span class="g-label">3°</span><span class="g-num">2</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card amber-card">
+          <div class="card-stripe amber-stripe"></div>
+          <div class="card-body">
+            <div class="card-title">Azar y probabilidad</div>
+            <ul class="pda-list">
+              <li>Compara cualitativamente dos o más eventos; determina espacio muestral</li>
+              <li>Probabilidad frecuencial → teórica; eventos complementarios y excluyentes</li>
+              <li>Regla de la suma (eventos mutuamente excluyentes)</li>
+              <li>Regla del producto (eventos independientes); juegos de azar justos</li>
+            </ul>
+            <div class="grade-pills">
+              <span class="grade-pill pill-amber"><span class="g-label">1°</span><span class="g-num">1</span></span>
+              <span class="grade-pill pill-amber"><span class="g-label">2°</span><span class="g-num">3</span></span>
+              <span class="grade-pill pill-amber"><span class="g-label">3°</span><span class="g-num">3</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- /cards-section -->
+
+  <!-- TABLE VIEW -->
+  <div class="table-section" id="tableView">
+    <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:28%">Contenido</th>
+          <th>Procesos de Desarrollo de Aprendizaje (PDA)</th>
+          <th class="grade-col g1">1° Grado</th>
+          <th class="grade-col g2">2° Grado</th>
+          <th class="grade-col g3">3° Grado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="block-row teal"><td colspan="5">Números y Álgebra</td></tr>
+        <tr>
+          <td><div class="td-name" style="color:var(--teal-700)">Expresión de fracciones como decimales y de decimales como fracciones</div></td>
+          <td><ul class="td-pda"><li>Usa diversas estrategias al convertir fracciones a decimales y viceversa</li><li>Usa la notación científica con cantidades muy grandes o muy pequeñas</li></ul></td>
+          <td class="grade-col">2</td><td class="grade-col empty">—</td><td class="grade-col empty">—</td>
+        </tr>
+        <tr>
+          <td><div class="td-name" style="color:var(--teal-700)">Extensión de los números a positivos y negativos y su orden</div></td>
+          <td><ul class="td-pda"><li>Reconoce la necesidad de los números negativos (cero como referencia)</li><li>Compara y ordena en la recta numérica; analiza la propiedad de densidad</li></ul></td>
+          <td class="grade-col">2</td><td class="grade-col empty">—</td><td class="grade-col empty">—</td>
+        </tr>
+        <tr>
+          <td><div class="td-name" style="color:var(--teal-700)">Extensión del significado de las operaciones y sus relaciones inversas</div></td>
+          <td><ul class="td-pda"><li>Reconoce las 4 operaciones básicas con números con signo y sus propiedades</li><li>Jerarquía de operaciones y símbolos de agrupación</li><li>MCD y MCM; potencias con exponente entero y raíz cuadrada</li><li>Usa notación científica en cálculos muy grandes o pequeños</li></ul></td>
+          <td class="grade-col">4</td><td class="grade-col empty">—</td><td class="grade-col empty">—</td>
+        </tr>
+        <tr>
+          <td><div class="td-name" style="color:var(--teal-700)">Regularidades y Patrones</div></td>
+          <td><ul class="td-pda"><li>Representa algebraicamente una sucesión con progresión aritmética</li><li>Representa algebraicamente una sucesión con progresión cuadrática</li></ul></td>
+          <td class="grade-col">1</td><td class="grade-col">1</td><td class="grade-col empty">—</td>
+        </tr>
+        <tr>
+          <td><div class="td-name" style="color:var(--teal-700)">Introducción al álgebra</div></td>
+          <td><ul class="td-pda"><li>Interpreta y plantea lenguaje común ↔ algebraico; perímetros</li><li>Representa algebraicamente áreas con expresión cuadrática</li><li>Propiedades de exponentes en operaciones algebraicas</li><li>Áreas y volúmenes; calcula variable en función de otras</li></ul></td>
+          <td class="grade-col">1</td><td class="grade-col">1</td><td class="grade-col">1</td>
+        </tr>
+        <tr>
+          <td><div class="td-name" style="color:var(--teal-700)">Ecuaciones lineales y cuadráticas</div></td>
+          <td><ul class="td-pda"><li>Resuelve Ax=B, Ax+B=C, Ax+B=Cx+D con propiedades de la igualdad</li><li>Modela y resuelve problemas de porcentajes; desigualdades algebraicas</li><li>Sistemas de 2 ecuaciones con 2 incógnitas por algún método</li><li>Ax²+Bx+C=0 por factorización y fórmula general</li></ul></td>
+          <td class="grade-col">2</td><td class="grade-col">2</td><td class="grade-col">2</td>
+        </tr>
+        <tr>
+          <td><div class="td-name" style="color:var(--teal-700)">Funciones</div></td>
+          <td><ul class="td-pda"><li>Proporcionalidad directa e inversa: tabla, gráfica, diagrama y algebraica</li><li>Modela con ecuaciones proporcionales (constante positiva y negativa)</li><li>Variación de dos cantidades; reparto proporcional</li></ul></td>
+          <td class="grade-col">1</td><td class="grade-col">2</td><td class="grade-col">1</td>
+        </tr>
+
+        <tr class="block-row coral"><td colspan="5">Geometría</td></tr>
+        <tr>
+          <td><div class="td-name" style="color:var(--coral-700)">Rectas y ángulos</div></td>
+          <td><ul class="td-pda"><li>Distancia entre dos puntos; de punto a recta; entre rectas paralelas</li><li>Desigualdad del triángulo; criterios de existencia y unicidad de figuras</li></ul></td>
+          <td class="grade-col">2</td><td class="grade-col empty">—</td><td class="grade-col empty">—</td>
+        </tr>
+        <tr>
+          <td><div class="td-name" style="color:var(--coral-700)">Construcción y propiedades de figuras planas y cuerpos</div></td>
+          <td><ul class="td-pda"><li>Perímetro y área de polígonos regulares/irregulares y del círculo</li><li>Conversiones en múltiplos/submúltiplos del metro, litro, kg y unidades inglesas</li><li>Estrategias para perímetro y área de figuras compuestas</li></ul></td>
+          <td class="grade-col">2</td><td class="grade-col">1</td><td class="grade-col empty">—</td>
+        </tr>
+        <tr>
+          <td><div class="td-name" style="color:var(--coral-700)">Circunferencia, círculo y esfera</div></td>
+          <td><ul class="td-pda"><li>Calcula volumen de prismas, pirámides y cilindros</li><li>Formula, justifica y usa el teorema de Pitágoras</li><li>Razones trigonométricas: seno, coseno y tangente</li></ul></td>
+          <td class="grade-col empty">—</td><td class="grade-col">2</td><td class="grade-col">2</td>
+        </tr>
+
+        <tr class="block-row amber"><td colspan="5">Estadística y Probabilidad</td></tr>
+        <tr>
+          <td><div class="td-name" style="color:var(--amber-700)">Medición y cálculo en diferentes contextos</div></td>
+          <td><ul class="td-pda"><li>Opera con múltiplos/submúltiplos del metro, litro, kg y unidades inglesas</li><li>Razones trigonométricas aplicadas en contextos de medición</li></ul></td>
+          <td class="grade-col">1</td><td class="grade-col">1</td><td class="grade-col">1</td>
+        </tr>
+        <tr>
+          <td><div class="td-name" style="color:var(--amber-700)">Obtención y representación de información</div></td>
+          <td><ul class="td-pda"><li>Tablas, gráficas de barras y circulares para analizar información</li><li>Histogramas, gráficas poligonales y de línea</li><li>Lee, interpreta y comunica información de cualquier tipo de gráfica</li></ul></td>
+          <td class="grade-col">1</td><td class="grade-col">1</td><td class="grade-col">1</td>
+        </tr>
+        <tr>
+          <td><div class="td-name" style="color:var(--amber-700)">Interpretación: medidas de tendencia central y de dispersión</div></td>
+          <td><ul class="td-pda"><li>Frecuencia abs/rel, media, mediana y moda de un conjunto de datos</li><li>Medidas de tendencia central y rango; justifica decisiones</li><li>Compara media, mediana, moda y desviación media de dos conjuntos</li></ul></td>
+          <td class="grade-col">2</td><td class="grade-col">2</td><td class="grade-col">2</td>
+        </tr>
+        <tr>
+          <td><div class="td-name" style="color:var(--amber-700)">Azar y probabilidad</div></td>
+          <td><ul class="td-pda"><li>Compara cualitativamente dos o más eventos; determina espacio muestral</li><li>Probabilidad frecuencial → teórica; eventos complementarios y excluyentes</li><li>Regla de la suma (eventos mutuamente excluyentes)</li><li>Regla del producto (eventos independientes); juegos de azar justos</li></ul></td>
+          <td class="grade-col">1</td><td class="grade-col">3</td><td class="grade-col">3</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- RESUMEN -->
+  <section id="resumen" style="margin-top:56px">
+    <div style="border-top:1px solid var(--border);padding-top:40px">
+      <h2 style="font-size:1.2rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:6px">Resumen por grado</h2>
+      <p style="font-size:0.83rem;color:var(--ink-soft);margin-bottom:28px">Distribución de PDA por bloque temático en cada grado escolar.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+
+        <div style="background:var(--bg-card);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden">
+          <div style="background:var(--teal-500);padding:14px 18px">
+            <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.7)">Primer Grado</div>
+            <div style="font-size:2.2rem;font-weight:800;color:#fff;line-height:1">21</div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.7)">Procesos de desarrollo de aprendizaje</div>
+          </div>
+          <div style="padding:16px 18px">
+            <div style="font-size:0.75rem;color:var(--ink-soft);margin-bottom:8px">Por bloque:</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.77rem">
+                <span style="color:var(--teal-700);font-weight:600">Números y Álgebra</span>
+                <span style="background:var(--teal-100);color:var(--teal-700);font-weight:700;padding:2px 8px;border-radius:8px">13</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.77rem">
+                <span style="color:var(--coral-700);font-weight:600">Geometría</span>
+                <span style="background:var(--coral-100);color:var(--coral-700);font-weight:700;padding:2px 8px;border-radius:8px">4</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.77rem">
+                <span style="color:var(--amber-700);font-weight:600">Estadística y Prob.</span>
+                <span style="background:var(--amber-100);color:var(--amber-700);font-weight:700;padding:2px 8px;border-radius:8px">4</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-card);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden">
+          <div style="background:var(--coral-500);padding:14px 18px">
+            <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.7)">Segundo Grado</div>
+            <div style="font-size:2.2rem;font-weight:800;color:#fff;line-height:1">16</div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.7)">Procesos de desarrollo de aprendizaje</div>
+          </div>
+          <div style="padding:16px 18px">
+            <div style="font-size:0.75rem;color:var(--ink-soft);margin-bottom:8px">Por bloque:</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.77rem">
+                <span style="color:var(--teal-700);font-weight:600">Números y Álgebra</span>
+                <span style="background:var(--teal-100);color:var(--teal-700);font-weight:700;padding:2px 8px;border-radius:8px">9</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.77rem">
+                <span style="color:var(--coral-700);font-weight:600">Geometría</span>
+                <span style="background:var(--coral-100);color:var(--coral-700);font-weight:700;padding:2px 8px;border-radius:8px">3</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.77rem">
+                <span style="color:var(--amber-700);font-weight:600">Estadística y Prob.</span>
+                <span style="background:var(--amber-100);color:var(--amber-700);font-weight:700;padding:2px 8px;border-radius:8px">4</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-card);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden">
+          <div style="background:var(--amber-500);padding:14px 18px">
+            <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.7)">Tercer Grado</div>
+            <div style="font-size:2.2rem;font-weight:800;color:#fff;line-height:1">13</div>
+            <div style="font-size:0.75rem;color:rgba(255,255,255,0.7)">Procesos de desarrollo de aprendizaje</div>
+          </div>
+          <div style="padding:16px 18px">
+            <div style="font-size:0.75rem;color:var(--ink-soft);margin-bottom:8px">Por bloque:</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.77rem">
+                <span style="color:var(--teal-700);font-weight:600">Números y Álgebra</span>
+                <span style="background:var(--teal-100);color:var(--teal-700);font-weight:700;padding:2px 8px;border-radius:8px">6</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.77rem">
+                <span style="color:var(--coral-700);font-weight:600">Geometría</span>
+                <span style="background:var(--coral-100);color:var(--coral-700);font-weight:700;padding:2px 8px;border-radius:8px">2</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.77rem">
+                <span style="color:var(--amber-700);font-weight:600">Estadística y Prob.</span>
+                <span style="background:var(--amber-100);color:var(--amber-700);font-weight:700;padding:2px 8px;border-radius:8px">5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <strong>Fuente:</strong> Programa Sintético de la Fase 6 – SEP 2022/2024 &nbsp;·&nbsp;
+  Matemáticas dentro del campo formativo <em>Saberes y Pensamiento Científico</em><br>
+  PDA = Procesos de Desarrollo de Aprendizaje &nbsp;·&nbsp; Plan de Estudio para la Educación Preescolar, Primaria y Secundaria
+</footer>
+
+<script>
+// ── FILTER TABS ──
+const tabs = document.querySelectorAll('.tab-btn');
+const blocks = document.querySelectorAll('.block-section');
+
+tabs.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    blocks.forEach(block => {
+      if (filter === 'all' || block.dataset.block === filter) {
+        block.removeAttribute('data-hidden');
+      } else {
+        block.setAttribute('data-hidden', 'true');
+      }
+    });
+  });
+});
+
+// ── VIEW TOGGLE ──
+const viewCards = document.getElementById('viewCards');
+const viewTable = document.getElementById('viewTable');
+const cardsView = document.getElementById('cardsView');
+const tableView = document.getElementById('tableView');
+
+viewCards.addEventListener('click', () => {
+  viewCards.classList.add('active');
+  viewTable.classList.remove('active');
+  cardsView.classList.remove('hidden');
+  tableView.classList.remove('visible');
+});
+viewTable.addEventListener('click', () => {
+  viewTable.classList.add('active');
+  viewCards.classList.remove('active');
+  tableView.classList.add('visible');
+  cardsView.classList.add('hidden');
+});
+</script>
+</body>
+</html>
